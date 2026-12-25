@@ -2,400 +2,600 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Navidad, Bayun ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>Feliz Navidad, mi Bayun 🎄</title>
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Georgia, serif;
-            overflow: hidden;
-        }
+<style>
 
-        /* PRIMERA PANTALLA */
-        #mainScreen {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, #a52a36, #390711 85%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            text-align: center;
-            padding: 20px;
-            z-index: 1;
-        }
+/* CONFIGURACIÓN GENERAL */
 
-        #mainScreen h1 {
-            color: #fff3d5;
-            font-size: 32px;
-            margin-bottom: 15px;
-            text-shadow: 0 0 12px rgba(255, 215, 100, .7);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        #mainScreen p {
-            color: #ffe8c0;
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #a52a36, #390711 85%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+}
 
-        .santa-scene {
-            width: 300px;
-            height: 330px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-        }
+/* PANTALLAS */
 
-        .santa {
-            width: 400px;
-            height: 440px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
 
-        .santa img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
+.screen.active {
+    display: flex;
+}
 
-        button {
-            background: linear-gradient(145deg, #a52a36, #74121f);
-            color: #fff4d8;
-            border: 2px solid #e8bd65;
-            padding: 13px 28px;
-            font-size: 17px;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 215, 100, .4);
-            transition: transform .3s, box-shadow .3s;
-        }
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
 
-        button:hover {
-            transform: scale(1.06);
-            box-shadow: 0 0 22px rgba(255, 215, 100, .7);
-        }
+/* TITULO */
 
-        /* SEGUNDA PANTALLA */
-        #letterScreen {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, #a52a36, #390711 90%);
-            z-index: 20;
+h1 {
+    color: #fff1d0;
+    font-size: clamp(28px, 6vw, 45px);
+    text-shadow: 0 0 12px #ffd978;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
 
-            display: none;
-            justify-content: center;
-            align-items: center;
+@keyframes glow {
+    from {
+        text-shadow: 0 0 8px #e9a83b;
+    }
 
-            overflow-y: auto;
-            overflow-x: hidden;
+    to {
+        text-shadow: 0 0 25px #ffe6a3;
+    }
+}
 
-            padding: 20px 12px;
-            -webkit-overflow-scrolling: touch;
-        }
+/* ESCENA NAVIDEÑA */
 
-        #letterScreen.active {
-            display: flex;
-        }
+.santa-scene {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* TARJETA */
-        .letter {
-            width: 100%;
-            max-width: 550px;
+/* IMAGEN BAYUN PNG */
 
-            height: auto;
-            max-height: calc(100vh - 40px);
-            max-height: calc(100dvh - 40px);
+.santa {
+    width: 400px;
+    height: 440px;
+    position: relative;
+    z-index: 3;
+    animation: santaFloat 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(255,215,120,.35));
+}
 
-            margin: auto;
-            padding: 30px 25px;
+.santa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
 
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+@keyframes santaFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
 
-            background: linear-gradient(145deg, #fff9e9, #f5dfb8);
-            color: #67212a;
-            border-radius: 18px;
+    50% {
+        transform: translateY(-12px);
+    }
+}
 
-            box-shadow:
-                0 0 25px rgba(255, 215, 100, .55),
-                0 0 55px rgba(255, 190, 70, .3);
+/* ESTRELLAS DECORATIVAS */
 
-            border: 3px solid #e8bd65;
-            animation: openLetter 1s ease;
+.star {
+    position: absolute;
+    color: #ffe6a3;
+    font-size: 28px;
+    animation: starGlow 1.5s infinite alternate;
+}
 
-            position: relative;
-            z-index: 22;
-            flex-shrink: 0;
-        }
+.star1 {
+    top: 30px;
+    left: 15px;
+}
 
-        @keyframes openLetter {
-            from {
-                opacity: 0;
-                transform: scale(.85);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
+.star2 {
+    top: 70px;
+    right: 10px;
+}
 
-        .letter h2 {
-            text-align: center;
-            color: #8b2732;
-            font-size: 28px;
-            margin-top: 0;
-            margin-bottom: 20px;
-            flex-shrink: 0;
-        }
+.star3 {
+    top: 180px;
+    left: 5px;
+}
 
-        /* ÁREA DEL MENSAJE */
-        .letter p {
-            font-size: 16px;
-            line-height: 1.8;
+.star4 {
+    top: 160px;
+    right: 5px;
+}
 
-            min-height: 0;
-            flex: 1 1 auto;
+@keyframes starGlow {
+    from {
+        opacity: .4;
+        transform: scale(.8);
+        text-shadow: 0 0 5px #e9a83b;
+    }
 
-            overflow-y: auto;
-            overflow-x: hidden;
-            overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+        text-shadow: 0 0 20px #ffe6a3;
+    }
+}
 
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
+/* MENSAJE PRINCIPAL */
 
-            color: #67212a;
-        }
+.message {
+    margin-top: 15px;
+    color: #fff1df;
+    font-size: 18px;
+    line-height: 1.6;
+    text-shadow: 0 0 8px rgba(255,210,140,.5);
+}
 
-        .letter .heart {
-            text-align: center;
-            font-size: 35px;
-            margin: 10px 0;
-            flex-shrink: 0;
-        }
+.signature {
+    color: #ffe6a3;
+    margin-top: 12px;
+    font-style: italic;
+}
 
-        .close-btn {
-            display: block;
-            margin: 10px auto 0;
-            flex-shrink: 0;
-        }
+/* BOTONES */
 
-        /* NIEVE */
-        .snow {
-            position: fixed;
-            top: -10px;
-            color: white;
-            font-size: 10px;
-            opacity: .8;
-            animation: snowfall linear infinite;
-            pointer-events: none;
-            z-index: 30;
-        }
+button {
+    margin-top: 18px;
+    background: #851b2a;
+    border: 2px solid #e9bd69;
+    color: #fff4dc;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 12px rgba(255,207,110,.35);
+}
 
-        @keyframes snowfall {
-            to {
-                transform: translateY(110vh);
-            }
-        }
+button:hover {
+    background: #ad2939;
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ffd978;
+}
 
-        /* DESTELLO DE LA CARTA */
-        .letter::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                120deg,
-                transparent 40%,
-                rgba(255, 255, 255, .25) 50%,
-                transparent 60%
-            );
-            transform: rotate(25deg);
-            animation: shine 5s infinite;
-            pointer-events: none;
-        }
+/* NIEVE */
 
-        @keyframes shine {
-            0% {
-                transform: translateX(-100%) rotate(25deg);
-            }
-            100% {
-                transform: translateX(100%) rotate(25deg);
-            }
-        }
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    z-index: 25;
+    animation: fall linear infinite;
+    pointer-events: none;
+    text-shadow: 0 0 5px white;
+}
 
-        /* AJUSTES PARA TELÉFONOS */
-        @media (max-width: 480px) {
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
 
-            #mainScreen h1 {
-                font-size: 26px;
-            }
+/* SEGUNDA PANTALLA */
 
-            #mainScreen p {
-                font-size: 16px;
-            }
+#letterScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle, #a52a36, #390711 90%);
+    z-index: 20;
 
-            .santa-scene {
-                width: 230px;
-                height: 250px;
-            }
+    /* PERMITIR DESPLAZAMIENTO */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 
-            .santa {
-                width: 300px;
-                height: 330px;
-            }
+    /* ORGANIZACIÓN DEL CONTENIDO */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 12px;
+}
 
-            .letter {
-                width: 100%;
-                padding: 22px 17px;
-                max-height: calc(100vh - 40px);
-                max-height: calc(100dvh - 40px);
-            }
+#letterScreen.active {
+    display: flex;
+}
 
-            .letter h2 {
-                font-size: 23px;
-                margin-bottom: 16px;
-                flex-shrink: 0;
-            }
+/* CARTA */
 
-            .letter p {
-                font-size: 15px;
-                line-height: 1.6;
-                min-height: 0;
-            }
+.letter {
+    width: 100%;
+    max-width: 550px;
 
-            .letter .heart {
-                font-size: 30px;
-                flex-shrink: 0;
-            }
+    height: auto;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
 
-            .close-btn {
-                margin-bottom: 5px;
-                flex-shrink: 0;
-            }
-        }
-    </style>
+    flex-shrink: 0;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #fff9e9, #f5dfb8);
+    color: #67212a;
+    padding: 35px 25px;
+    border-radius: 18px;
+
+    box-shadow: 0 0 25px rgba(255,215,100,.55),
+                0 0 55px rgba(255,190,70,.3);
+
+    border: 3px solid #e8bd65;
+    animation: openLetter 1s ease;
+    position: relative;
+    z-index: 22;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: scale(.7) translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.letter h2 {
+    color: #8b2934;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(230,185,90,.35);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.letter p {
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 0;
+    flex: 1 1 auto;
+
+    /* TEXTO CENTRADO Y DESPLAZAMIENTO INTERNO */
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    color: #67212a;
+}
+
+.letter .heart {
+    font-size: 35px;
+    margin-top: 15px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* BOTÓN REGRESAR */
+
+.close-btn {
+    background: #851b2a;
+    border-color: #e9bd69;
+    flex-shrink: 0;
+}
+
+.close-btn:hover {
+    background: #ad2939;
+    box-shadow: 0 0 20px #ffd978;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .santa-scene {
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: -25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    #letterScreen {
+        padding: 20px 12px;
+        align-items: center;
+    }
+
+    .letter {
+        width: 100%;
+        padding: 22px 17px;
+        margin: auto;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+    }
+
+    .letter h2 {
+        font-size: 23px;
+        margin-bottom: 16px;
+        flex-shrink: 0;
+    }
+
+    .letter p {
+        font-size: 15px;
+        line-height: 1.6;
+        min-height: 0;
+        text-align: center;
+    }
+
+    .letter .heart {
+        font-size: 30px;
+        flex-shrink: 0;
+    }
+
+    .close-btn {
+        margin-bottom: 5px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-height: 650px) {
+
+    .container {
+        transform: scale(.82);
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- PRIMERA PANTALLA -->
-    <div id="mainScreen">
-        <h1>¡Feliz Navidad, Bayun! 🎄</h1>
+<!-- PRIMERA PANTALLA -->
 
-        <p>Tengo un regalito especial para ti ❤️</p>
+<section id="mainScreen" class="screen active">
+
+    <div class="container">
+
+        <h1>🎄 ¡Feliz Navidad!🎄</h1>
 
         <div class="santa-scene">
+
+            <div class="star star1">✦</div>
+            <div class="star star2">✧</div>
+            <div class="star star3">✧</div>
+            <div class="star star4">✦</div>
+
             <div class="santa">
-                <img src="bayun.png" alt="Regalo navideño">
+                <img
+                    src="bayun.png"
+                    alt="Ilustración de nuestras amigas"
+                >
             </div>
+
         </div>
 
-        <button onclick="openLetter()">Abrir mi regalo 🎁</button>
-    </div>
+        <div class="message">
 
-    <!-- SEGUNDA PANTALLA -->
-    <div id="letterScreen">
-        <div class="letter">
-            <h2>Para mi Bayun ❤️</h2>
+            Mi bayun, espero que pases una feliz navidad<br>
+            Que estas fiestas esten llenas de alegrias,<br>
+            bendiciones y momentos inolvidable 💛<br>
 
-            <p id="typedMessage"></p>
-
-            <div class="heart">❤️</div>
-
-            <button class="close-btn" onclick="closeLetter()">
-                Volver al inicio
-            </button>
         </div>
+
+        <div class="signature">
+            Te quiero mucho mi Bayun ❤️
+        </div>
+
+        <button onclick="openLetter()">
+            🎁 Abrir mi regalo
+        </button>
+
     </div>
 
-    <script>
-        /* MENSAJE DE LA CARTA */
-        const message =
-        "Hola mi bayun, espero que estes pasando una buena navidad ❤️\n\n" +
-        "Eres mi mejor amiga y es una dicha poder tener tu amistad un año mas, espero que nuestra amistad sea eterna, " +
-        "gracias por ser parte de mi vida y por todos los momentos que hemos compartido. " +
-        "Espero que en tu vida siempre hayan momentos de felicidad y fuerzas para cumplir tus sueños, " +
-        "sabes que siempre estare para ti cuando me necesites, te quiero mi brujilliza ❤️ \n\n" +
-        "Que Diosito derrame muchas bendiciones en ti y tu familia.\n\n" +
-        "¡Feliz Navidad mi bayun!🎄✨";
+</section>
 
-        let typingInterval;
 
-        /* ABRIR CARTA */
-        function openLetter() {
-            const mainScreen = document.getElementById("mainScreen");
-            const letterScreen = document.getElementById("letterScreen");
-            const typedMessage = document.getElementById("typedMessage");
+<!-- SEGUNDA PANTALLA: CARTA -->
 
-            mainScreen.style.display = "none";
-            letterScreen.classList.add("active");
+<section id="letterScreen" class="screen">
 
-            letterScreen.scrollTop = 0;
-            typedMessage.textContent = "";
+    <div class="letter">
+
+        <h2>💌 Un mensaje especial para ti</h2>
+
+        <p id="typedMessage"></p>
+
+        <div class="heart">
+            ❤️ ✨ ❤️
+        </div>
+
+        <button class="close-btn" onclick="closeLetter()">
+            🎄 Volver al inicio 🎄
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* CREAR NIEVE ANIMADA */
+
+for (let i = 0; i < 70; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 15 + 8) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    snow.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    snow.style.opacity = Math.random();
+
+    document.body.appendChild(snow);
+
+}
+
+/* NIEVE CONSTANTE */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 15 + 10) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    snow.style.opacity =
+        Math.random() * 0.8 + 0.2;
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 11000);
+
+}
+
+setInterval(createSnow, 180);
+
+
+/* MENSAJE NAVIDEÑO */
+
+const message =
+
+"Hola mi bayun, espero que estes pasando una buena navidad ❤️\n\n" +
+
+"Eres mi mejor amiga y es una dicha poder tener tu amistad un año mas, espero que nuestra amistad sea eterna, " +
+
+"gracias por ser parte de mi vida y por todos los momentos que hemos compartido. " +
+
+"Espero que en tu vida siempre hayan momentos de felicidad y fuerzas para cumplir tus sueños, " +
+
+"sabes que siempre estare para ti cuando me necesites, te quiero mi brujilliza ❤️ \n\n" +
+
+"Que Diosito derrame muchas bendiciones en ti y tu familia.\n\n" +
+
+"¡Feliz Navidad mi bayun!🎄✨";
+
+
+/* ABRIR CARTA */
+
+let typingInterval;
+
+function openLetter() {
+
+    document.getElementById("mainScreen")
+        .classList.remove("active");
+
+    const letterScreen = document.getElementById("letterScreen");
+
+    letterScreen.classList.add("active");
+
+    /* INICIAR LA CARTA DESDE ARRIBA */
+    letterScreen.scrollTop = 0;
+
+    const textElement =
+        document.getElementById("typedMessage");
+
+    textElement.textContent = "";
+
+    let index = 0;
+
+    clearInterval(typingInterval);
+
+    typingInterval = setInterval(() => {
+
+        if (index < message.length) {
+
+            textElement.textContent +=
+                message.charAt(index);
+
+            index++;
+
+        } else {
 
             clearInterval(typingInterval);
 
-            let i = 0;
-
-            typingInterval = setInterval(() => {
-                if (i < message.length) {
-                    typedMessage.textContent += message.charAt(i);
-                    i++;
-                } else {
-                    clearInterval(typingInterval);
-                }
-            }, 55);
         }
 
-        /* VOLVER AL INICIO */
-        function closeLetter() {
-            clearInterval(typingInterval);
+    }, 55);
 
-            const mainScreen = document.getElementById("mainScreen");
-            const letterScreen = document.getElementById("letterScreen");
+}
 
-            letterScreen.classList.remove("active");
-            mainScreen.style.display = "flex";
-        }
 
-        /* GENERAR NIEVE */
-        function createSnow() {
-            const snow = document.createElement("div");
-            snow.classList.add("snow");
-            snow.textContent = "❄";
+/* VOLVER A LA PRIMERA PANTALLA */
 
-            snow.style.left = Math.random() * 100 + "vw";
-            snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
-            snow.style.fontSize = (Math.random() * 10 + 8) + "px";
+function closeLetter() {
 
-            document.body.appendChild(snow);
+    clearInterval(typingInterval);
 
-            setTimeout(() => {
-                snow.remove();
-            }, 10000);
-        }
+    document.getElementById("letterScreen")
+        .classList.remove("active");
 
-        setInterval(createSnow, 250);
-    </script>
+    document.getElementById("mainScreen")
+        .classList.add("active");
+
+}
+
+</script>
 
 </body>
 </html>
