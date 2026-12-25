@@ -215,14 +215,38 @@ button:hover {
 #letterScreen {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
     background: radial-gradient(circle, #a52a36, #390711 90%);
     z-index: 20;
+
+    /* PERMITIR DESPLAZAMIENTO */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+
+    /* ORGANIZACIÓN DEL CONTENIDO */
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 15px;
+}
+
+#letterScreen.active {
+    display: flex;
 }
 
 /* CARTA */
 
 .letter {
-    width: min(90%, 550px);
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    max-height: none;
+    flex-shrink: 0;
+    margin: auto 0;
+
     background: linear-gradient(145deg, #fff9e9, #f5dfb8);
     color: #67212a;
     padding: 35px 25px;
@@ -259,6 +283,7 @@ button:hover {
     line-height: 1.8;
     min-height: 145px;
     white-space: pre-wrap;
+    overflow-wrap: break-word;
     color: #67212a;
 }
 
@@ -293,12 +318,34 @@ button:hover {
         font-size: 15px;
     }
 
+    #letterScreen {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
     .letter {
-        padding: 25px 18px;
+        width: 100%;
+        padding: 22px 17px;
+        margin: 0 auto;
+    }
+
+    .letter h2 {
+        font-size: 23px;
+        margin-bottom: 16px;
     }
 
     .letter p {
-        font-size: 16px;
+        font-size: 15px;
+        line-height: 1.6;
+        min-height: 0;
+    }
+
+    .letter .heart {
+        font-size: 30px;
+    }
+
+    .close-btn {
+        margin-bottom: 5px;
     }
 }
 
@@ -324,14 +371,10 @@ button:hover {
 
         <div class="santa-scene">
 
-            <!-- ESTRELLAS -->
-
             <div class="star star1">✦</div>
             <div class="star star2">✧</div>
             <div class="star star3">✧</div>
             <div class="star star4">✦</div>
-
-            <!-- IMAGEN DE USTEDES -->
 
             <div class="santa">
                 <img
@@ -473,8 +516,12 @@ function openLetter() {
     document.getElementById("mainScreen")
         .classList.remove("active");
 
-    document.getElementById("letterScreen")
-        .classList.add("active");
+    const letterScreen = document.getElementById("letterScreen");
+
+    letterScreen.classList.add("active");
+
+    /* INICIAR LA CARTA DESDE ARRIBA */
+    letterScreen.scrollTop = 0;
 
     const textElement =
         document.getElementById("typedMessage");
@@ -493,6 +540,9 @@ function openLetter() {
                 message.charAt(index);
 
             index++;
+
+            /* ACOMPAÑAR EL TEXTO MIENTRAS SE ESCRIBE */
+            letterScreen.scrollTop = letterScreen.scrollHeight;
 
         } else {
 
